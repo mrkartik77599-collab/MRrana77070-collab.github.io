@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MRG Bat Repair Workshop | Cricket Bat Repair</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { background: #f4f6f8; color: #1e293b; line-height: 1.6; padding-bottom: 80px; }
+    header {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 45px 20px;
+      text-align: center;
+    }
+    header h1 { font-size: 2.1rem; margin-bottom: 10px; }
+    header p { color: #cbd5e1; max-width: 650px; margin: 0 auto 24px; }
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      background: #16a34a;
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .btn-call { background: #2563eb; }
+    .btn-map { background: #ea580c; }
+    .btn:hover { opacity: 0.9; }
+    .container { max-width: 900px; margin: 30px auto; padding: 0 20px; }
+    h2 { margin-bottom: 16px; color: #0f172a; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+    .loc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+    .card, .loc-card {
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .loc-card {
+      border-top: 4px solid #0f172a;
+    }
+    .loc-card.sunday {
+      border-top-color: #ea580c;
+    }
+    .badge {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      font-size: 0.78rem;
+      font-weight: bold;
+      padding: 3px 8px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+    }
+    .badge.sunday-badge {
+      background: #ffedd5;
+      color: #9a3412;
+    }
+    .card h3, .loc-card h3 { margin-bottom: 8px; color: #0f172a; }
+    .price { font-weight: bold; color: #16a34a; margin-top: 8px; font-size: 1.05rem; }
+    .loc-card p { margin-bottom: 8px; font-size: 0.95rem; }
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: #64748b;
+      font-size: 0.9rem;
+      margin-top: 30px;
+    }
+
+    /* AI Chat Widget Styles */
+    .chat-toggle {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #ffffff;
+      border: 2px solid #22c55e;
+      padding: 13px 20px;
+      border-radius: 50px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+      z-index: 1000;
+      font-size: 0.95rem;
+    }
+    .chat-box {
+      position: fixed;
+      bottom: 80px;
+      right: 20px;
+      width: 340px;
+      max-width: calc(100vw - 40px);
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.22);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 1000;
+      border: 1px solid #e2e8f0;
+    }
+    .chat-header {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: bold;
+    }
+    .chat-header span { font-size: 0.8rem; color: #4ade80; display: block; font-weight: normal; }
+    .close-btn {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .chat-messages {
+      height: 260px;
+      overflow-y: auto;
+      padding: 14px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.92rem;
+    }
+    .msg {
+      padding: 10px 13px;
+      border-radius: 12px;
+      max-width: 85%;
+      line-height: 1.45;
+    }
+    .bot-msg {
+      background: #e2e8f0;
+      color: #0f172a;
+      align-self: flex-start;
+      border-bottom-left-radius: 2px;
+    }
+    .user-msg {
+      background: #16a34a;
+      color: #ffffff;
+      align-self: flex-end;
+      border-bottom-right-radius: 2px;
+    }
+    .quick-chips {
+      display: flex;
+      gap: 6px;
+      padding: 8px 10px;
+      overflow-x: auto;
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+    }
+    .chip {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .chip:hover { background: #e2e8f0; }
+    .chat-input-area {
+      display: flex;
+      border-top: 1px solid #e2e8f0;
+      background: #ffffff;
+    }
+    .chat-input-area input {
+      flex: 1;
+      border: none;
+      padding: 12px;
+      outline: none;
+      font-size: 0.92rem;
+    }
+    .chat-input-area button {
+      background: #16a34a;
+      color: #ffffff;
+      border: none;
+      padding: 0 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>MRG Bat Repair Workshop</h1>
+    <p>Main Workshop mein bat repair + Har Sunday <strong>Ara Junction</strong> aur <strong>Patna Junction</strong> par bat receive aur deliver ki suvidha.</p>
+    <div class="btn-group">
+      <a class="btn" href="https://wa.me/917707036249?text=Namaste%2C%20mujhe%20apna%20cricket%20bat%20repair%20karwana%20hai." target="_blank">
+        WhatsApp par Photo Bhejein
+      </a>
+      <a class="btn btn-call" href="tel:+917707036249">
+        Call Karein: 7707036249
+      </a>
+    </div>
+  </header>
+
+  <div class="container">
+    <h2>Hamari Services & Price List</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Thread Binding</h3>
+        <p>Bat ke handle ya blade ko mazbooti dene ke liye strong thread binding.</p>
+        <div class="price">1 Band: ₹50 | 2 Band: ₹100</div>
+      </div>
+      <div class="card">
+        <h3>Premium Bat Stickers</h3>
+        <p>Aapke bat ko bilkul naya look dene ke liye high-quality stickers.</p>
+        <div class="price">₹450 – ₹600</div>
+      </div>
+      <div class="card">
+        <h3>Bat Handle Replacement</h3>
+        <p>Toote ya purane handle ki jagah naya mazboot cane handle fitting.</p>
+        <div class="price">₹850 – ₹950</div>
+      </div>
+      <div class="card">
+        <h3>Full Bat Refurbishment</h3>
+        <p>Crack repair, sanding, knocking, oiling, naya sticker aur grip ke saath complete makeover.</p>
+        <div class="price">₹1,200 – ₹1,800*</div>
+      </div>
+    </div>
+
+    <h2>Workshop & Sunday Pickup / Delivery Points</h2>
+    <div class="loc-grid">
+      <div class="loc-card">
+        <span class="badge">MAIN WORKSHOP</span>
+        <h3>MRG Bat Repair Workshop</h3>
+        <p><strong>Kaam:</strong> Yahin par bat ka complete repair hota hai.</p>
+        <p><strong>Phone / WhatsApp:</strong> +91 7707036249</p>
+        <a class="btn btn-map" href="https://maps.app.goo.gl/2QDHGXZwvnkazzWv5" target="_blank">
+          Main Workshop Map
+        </a>
+      </div>
+
+      <div class="loc-card sunday">
+        <span class="badge sunday-badge">EVERY SUNDAY</span>
+        <h3>Ara Junction</h3>
+        <p><strong>Suvidha:</strong> Har Sunday bat receive aur deliver karne ki suvidha.</p>
+        <p><strong>Booking:</strong> Pehle WhatsApp/Call par slot confirm karein.</p>
+        <a class="btn" href="https://wa.me/917707036249?text=Namaste%2C%20mujhe%20Sunday%20ko%20Ara%20Junction%20par%20bat%20pickup%2Fdelivery%20ke%20liye%20booking%20karni%20hai." target="_blank">
+          Ara Sunday Booking
+        </a>
+      </div>
+
+      <div class="loc-card sunday">
+        <span class="badge sunday-badge">EVERY SUNDAY</span>
+        <h3>Patna Junction</h3>
+        <p><strong>Suvidha:</strong> Har Sunday bat receive aur deliver karne ki suvidha.</p>
+        <p><strong>Booking:</strong> Pehle WhatsApp/Call par slot confirm karein.</p>
+        <a class="btn" href="https://wa.me/917707036249?text=Namaste%2C%20mujhe%20Sunday%20ko%20Patna%20Junction%20par%20bat%20pickup%2Fdelivery%20ke%20liye%20booking%20karni%20hai." target="_blank">
+          Patna Sunday Booking
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 MRG Bat Repair Workshop. All rights reserved.
+  </footer>
+
+  <!-- AI Assistant Button & Chat Box -->
+  <button class="chat-toggle" onclick="toggleChat()">💬 AI Assistant se Puchhein</button>
+
+  <div class="chat-box" id="chatBox">
+    <div class="chat-header">
+      <div>
+        MRG Bat AI Assistant
+        <span>● Online | Price & Sunday Pickup Guide</span>
+      </div>
+      <button class="close-btn" onclick="toggleChat()">✕</button>
+    </div>
+
+    <div class="chat-messages" id="chatMessages">
+      <div class="msg bot-msg">
+        Namaste! Main <strong>MRG Bat Repair Workshop</strong> ka AI Assistant hoon. 🏏<br><br>
+        Aap mujhse <strong>Price List</strong>, <strong>Main Workshop</strong>, ya <strong>Sunday Ara / Patna Junction Pickup & Delivery</strong> ke baare mein puchh sakte hain!
+      </div>
+    </div>
+
+    <div class="quick-chips">
+      <button class="chip" onclick="sendQuick('Binding price kya hai?')">Binding Price</button>
+      <button class="chip" onclick="sendQuick('Sticker ka price batao')">Sticker Price</button>
+      <button class="chip" onclick="sendQuick('Handle replacement price')">Handle Price</button>
+      <button class="chip" onclick="sendQuick('Full refurb details')">Full Refurb</button>
+      <button class="chip" onclick="sendQuick('Sunday Ara aur Patna pickup kaise hoga?')">Ara / Patna Sunday</button>
+    </div>
+
+    <div class="chat-input-area">
+      <input type="text" id="userInput" placeholder="Apna sawal likhein..." onkeypress="if(event.key==='Enter') sendMessage()" />
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <script>
+    function toggleChat() {
+      const box = document.getElementById('chatBox');
+      box.style.display = (box.style.display === 'flex') ? 'none' : 'flex';
+    }
+
+    function sendQuick(text) {
+      document.getElementById('userInput').value = text;
+      sendMessage();
+    }
+
+    function sendMessage() {
+      const input = document.getElementById('userInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      addMessage(text, 'user-msg');
+      input.value = '';
+
+      setTimeout(() => {
+        const reply = getBotReply(text.toLowerCase());
+        addMessage(reply, 'bot-msg');
+      }, 300);
+    }
+
+    function addMessage(html, className) {
+      const messages = document.getElementById('chatMessages');
+      const div = document.createElement('div');
+      div.className = 'msg ' + className;
+      div.innerHTML = html;
+      messages.appendChild(div);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    function getBotReply(q) {
+      if (q.includes('band') || q.includes('bind') || q.includes('dhaga') || q.includes('thread')) {
+        return "🧵 <strong>Binding Price:</strong><br>• 1 Band: <strong>₹50</strong><br>• 2 Band: <strong>₹100</strong><br>Mazboot finishing ke saath!";
+      }
+      if (q.includes('sticker') || q.includes('stiker')) {
+        return "🏷️ <strong>Bat Sticker Price:</strong><br>Premium stickers ka price <strong>₹450 se ₹600</strong> tak hai (design aur quality ke hisab se).";
+      }
+      if (q.includes('handle') || q.includes('hendil') || q.includes('hendle') || q.includes('replacement')) {
+        return "🏏 <strong>Bat Handle Replacement:</strong><br>Naye cane handle replacement ka price <strong>₹850 se ₹950</strong> tak hai.";
+      }
+      if (q.includes('refurb') || q.includes('full') || q.includes('repair') || q.includes('naya') || q.includes('makeover')) {
+        return "✨ <strong>Full Bat Refurbishment:</strong><br>Ismein crack repair, sanding/cleaning, oiling, naya sticker aur grip shamil hai. Exact rate (<strong>₹1,200 – ₹1,800</strong>) bat ki condition dekh kar bataye jate hain. Photo WhatsApp par bhejein: <a href='https://wa.me/917707036249' target='_blank'>7707036249</a>";
+      }
+      if (q.includes('price') || q.includes('rate') || q.includes('kitna') || q.includes('list')) {
+        return "📋 <strong>MRG Bat Repair Rate List:</strong><br>• 1 Band Binding: <strong>₹50</strong><br>• 2 Band Binding: <strong>₹100</strong><br>• Sticker: <strong>₹450 – ₹600</strong><br>• Handle Replacement: <strong>₹850 – ₹950</strong><br>• Full Refurbishment: <strong>₹1,200 – ₹1,800</strong>";
+      }
+      if (q.includes('ara') || q.includes('patna') || q.includes('sunday') || q.includes('junction') || q.includes('pickup') || q.includes('deliver')) {
+        return "🚆 <strong>Sunday Pickup & Delivery:</strong><br>• <strong>Main Workshop:</strong> Yahin bat repair hota hai (<a href='https://maps.app.goo.gl/2QDHGXZwvnkazzWv5' target='_blank'>Map</a>)<br>• <strong>Har Sunday:</strong> <strong>Ara Junction</strong> aur <strong>Patna Junction</strong> par bat receive aur deliver kiya jata hai.<br>📞 Booking ke liye WhatsApp/Call karein: <a href='https://wa.me/917707036249' target='_blank'>7707036249</a>";
+      }
+      if (q.includes('number') || q.includes('phone') || q.includes('whatsapp') || q.includes('contact') || q.includes('location') || q.includes('kaha') || q.includes('address') || q.includes('map')) {
+        return "📍 <strong>MRG Bat Repair Workshop</strong><br>• <strong>Main Workshop:</strong> Bat repair yahin hota hai (<a href='https://maps.app.goo.gl/2QDHGXZwvnkazzWv5' target='_blank'>Google Maps</a>)<br>• <strong>Har Sunday:</strong> Ara Junction & Patna Junction (Pickup/Delivery)<br>• 📞 Call / WhatsApp: <a href='https://wa.me/917707036249' target='_blank'>7707036249</a>";
+      }
+      if (q.includes('hi') || q.includes('hello') || q.includes('namaste')) {
+        return "Namaste! Bataiye aapke bat mein kya kaam karwana hai — Binding, Sticker, Handle Replacement ya Full Refurbishment? Aur kya aapko Main Workshop ya Sunday Ara/Patna pickup chahiye?";
+      }
+      return "Aap <strong>Binding (₹50/₹100)</strong>, <strong>Sticker (₹450–₹600)</strong>, <strong>Handle Replacement (₹850–₹950)</strong>, <strong>Full Refurbishment</strong>, ya <strong>Sunday Ara/Patna Junction Pickup</strong> ke baare mein puchh sakte hain. WhatsApp/Call: <strong>7707036249</strong>";
+    }
+  </script>
+
+</body>
+  </html>
+  
